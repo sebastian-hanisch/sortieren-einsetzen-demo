@@ -36,11 +36,22 @@ with st.container(key="kopf"):
     st.title("🧩 Packen: erst sortieren, dann einsetzen")
 st.markdown(
     """
-Pakete sollen in möglichst wenige **Container** gleicher Größe. Zwei Dinge legen die Packung fest: die **Reihenfolge**, in der man die Pakete nimmt, und die **Regel**, in welchen Container das nächste kommt. Die Demo zeigt an zwölf Paketen und an einem Messraster aus je 200 Zufallsinstanzen, was von beidem die Containerzahl stärker verändert.
+Pakete sollen in möglichst wenige **Container** gleicher Größe (Bin Packing). Zwei Dinge legen die Packung fest: die **Reihenfolge**, in der man die Pakete nimmt, und die **Regel**, in welchen Container das nächste kommt. Die Demo zeigt an zwölf Paketen und an einem Messraster aus je 200 Zufallsinstanzen, was von beidem die Containerzahl stärker verändert.
 
 Weiter unten: der Abschnitt **🔬 Experiment**, **🚧 Wo die Annahmen enden**, der Expander **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/packen-sortieren-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Pakete sollen in möglichst wenige Container gleicher Größe. Zwei Entscheidungen legen die Packung fest: in welcher Reihenfolge man die Pakete nimmt und in welchen Container das nächste kommt. Dieses Programm vergleicht beides, an zwei kleinen Beispielen und an vielen erfundenen Zufallsmengen. In den Beispielen spart es mehr Container, die großen Pakete zuerst zu setzen, als zwischen den beiden besseren Regeln zu wechseln. Das gilt nicht überall: Bei kleinen Paketen bringt das Sortieren in den untersuchten Paketzahlen wenig, und es gibt Paketmengen, bei denen auch „größte zuerst“ das Optimum verfehlt. Alle Mengen sind erfunden; die Zufallsmengen werden mit festen Startzahlen erzeugt. Die Zahlen gelten nur für sie, nicht für Ihre Ladung.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/packen-sortieren-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert Packen nach Reihenfolge und Regel", expanded=True):
     st.markdown(
@@ -154,6 +165,24 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/packen-sortieren-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Pakete mit ganzzahligen Größen $s_i$ und Container der Kapazität $C$. Gesucht ist eine Aufteilung der Pakete auf möglichst wenige Container, sodass die Größen in jedem Container höchstens $C$ ergeben.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Pakete |
+| $s_i$ | Größe von Paket $i$, $1 \le s_i \le C$ |
+| $C$ | Kapazität eines Containers |
+| $\pi$ | Reihenfolge, in der die Pakete gesetzt werden |
+| $\mathrm{OPT}$ | kleinste mögliche Zahl von Containern |
+| $L_1$, $L_2$ | untere Schranken für $\mathrm{OPT}$: keine Packung kommt mit weniger Containern aus |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/packen-sortieren-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** *Gegeben:* Pakete mit ganzzahligen Größen und Container einer festen Kapazität. *Gesucht:* eine Zuordnung der Pakete zu möglichst wenigen Containern, sodass die Größen in jedem Container höchstens die Kapazität ergeben.

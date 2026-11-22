@@ -11,7 +11,7 @@ Pakete kommen nacheinander an und sollen in möglichst wenige gleich große Cont
 
 ## Modell
 
-Ganzzahlige Paketgrößen s₁ … sₙ mit 1 ≤ sᵢ ≤ C, Container der Kapazität C, alle Pakete vorab bekannt. **Regeln:** *Next Fit* (nur der zuletzt geöffnete Container), *First Fit* (der erste Container mit genug Platz), *Best Fit* (der Container mit dem kleinsten freien Platz danach; Gleichstand: der früher geöffnete). **Reihenfolgen:** wie geliefert, größte zuerst (Gleichstand: kleinere Nummer zuerst) oder zufällig mit fester Startzahl. *FFD* ist First Fit mit größten zuerst, *BFD* Best Fit mit größten zuerst. **Schranken:** Volumenschranke L₁ = ⌈Σ sᵢ / C⌉ und die Schranke L₂ nach Martello und Toth; **exaktes Optimum** bis zwölf Pakete per Teilmengen-DP. Formeln im Expander 📐 der App.
+Bin Packing: ganzzahlige Paketgrößen s₁ … sₙ mit 1 ≤ sᵢ ≤ C, Container der Kapazität C, alle Pakete vorab bekannt. **Regeln:** *Next Fit* (nur der zuletzt geöffnete Container), *First Fit* (der erste Container mit genug Platz), *Best Fit* (der Container mit dem kleinsten freien Platz danach; Gleichstand: der früher geöffnete). **Reihenfolgen:** wie geliefert, größte zuerst (Gleichstand: kleinere Nummer zuerst) oder zufällig mit fester Startzahl. *FFD* ist First Fit mit größten zuerst, *BFD* Best Fit mit größten zuerst. **Schranken:** Volumenschranke L₁ = ⌈Σ sᵢ / C⌉ und die Schranke L₂ nach Martello und Toth; **exaktes Optimum** bis zwölf Pakete per Teilmengen-DP. Formeln im Expander 📐 der App.
 
 ## Methodik
 
