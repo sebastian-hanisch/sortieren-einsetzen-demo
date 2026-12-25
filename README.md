@@ -7,11 +7,11 @@ Erstes Stück der Konzepte-Reihe **„Packen: Reihenfolge und Platzierungsregel�
 
 ## Warum dieses Problem
 
-Pakete kommen nacheinander an und sollen in möglichst wenige gleich große Container. Man kann an zwei Stellen eingreifen: an der Regel, in welchen Container das nächste Paket kommt, und an der Reihenfolge, in der man die Pakete nimmt. Die Demo zeigt an zwei Mengen von zwölf Paketen, dass die Reihenfolge die Containerzahl bei First Fit und Best Fit stärker verändert als der Wechsel zwischen beiden Regeln (bei Beispiel 2 nicht bei jeder Startzahl der Zufallsreihenfolge), und misst dasselbe an je 200 Zufallsinstanzen in 16 Zellen.
+Pakete kommen nacheinander an und sollen in möglichst wenige gleich große Container. Man kann an zwei Stellen eingreifen: an der Regel, in welchen Container das nächste Paket kommt, und an der Reihenfolge, in der man die Pakete nimmt. Die Demo zeigt an zwei Mengen von zwölf Paketen, dass die Reihenfolge die Containerzahl bei First Fit und Best Fit stärker verändert als der Wechsel zwischen beiden Regeln (bei Beispiel 2 nicht bei jedem Zufalls-Seed der Zufallsreihenfolge), und misst dasselbe an je 200 Zufallsinstanzen in 16 Zellen.
 
 ## Modell
 
-Bin Packing: ganzzahlige Paketgrößen s₁ … sₙ mit 1 ≤ sᵢ ≤ C, Container der Kapazität C, alle Pakete vorab bekannt. **Regeln:** *Next Fit* (nur der zuletzt geöffnete Container), *First Fit* (der erste Container mit genug Platz), *Best Fit* (der Container mit dem kleinsten freien Platz danach; Gleichstand: der früher geöffnete). **Reihenfolgen:** wie geliefert, größte zuerst (Gleichstand: kleinere Nummer zuerst) oder zufällig mit fester Startzahl. *FFD* ist First Fit mit größten zuerst, *BFD* Best Fit mit größten zuerst. **Schranken:** Volumenschranke L₁ = ⌈Σ sᵢ / C⌉ und die Schranke L₂ nach Martello und Toth; **exaktes Optimum** bis zwölf Pakete per Teilmengen-DP. Formeln im Expander 📐 der App.
+Bin Packing: ganzzahlige Paketgrößen s₁ … sₙ mit 1 ≤ sᵢ ≤ C, Container der Kapazität C, alle Pakete vorab bekannt. **Regeln:** *Next Fit* (nur der zuletzt geöffnete Container), *First Fit* (der erste Container mit genug Platz), *Best Fit* (der Container mit dem kleinsten freien Platz danach; Gleichstand: der früher geöffnete). **Reihenfolgen:** wie geliefert, größte zuerst (Gleichstand: kleinere Nummer zuerst) oder zufällig mit festem Zufalls-Seed. *FFD* ist First Fit mit größten zuerst, *BFD* Best Fit mit größten zuerst. **Schranken:** Volumenschranke L₁ = ⌈Σ sᵢ / C⌉ und die Schranke L₂ nach Martello und Toth; **exaktes Optimum** bis zwölf Pakete per Teilmengen-DP. Formeln im Expander 📐 der App.
 
 ## Methodik
 
@@ -25,10 +25,10 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 
 | Frage | Befund |
 |---|---|
-| Beispiel 1 (zwölf Pakete, Summe 459, Volumenschranke 5, Optimum 5) | Wie geliefert brauchen Next Fit, First Fit und Best Fit **7, 7, 7** Container; größte zuerst **7, 5, 5**. Die Reihenfolge verändert die Containerzahl um 2, ein Wechsel zwischen First Fit und Best Fit in keiner Zeile (`tests/test_algorithm.py`, `tests/test_claims.py`) |
+| Beispiel 1 (zwölf Pakete, Summe 459, Volumenschranke 5, Optimum 5) | Wie geliefert brauchen Next Fit, First Fit und Best Fit **7, 7, 7** Container; größte zuerst **7, 5, 5**. Die Reihenfolge verändert die Containerzahl um 2, ein Wechsel zwischen First Fit und Best Fit in keiner Zeile der Tabelle beim voreingestellten Zufalls-Seed 7 (mit anderen Seeds unterscheiden sie sich in der Zufallszeile in einzelnen Fällen; `tests/test_algorithm.py`, `tests/test_claims.py`) |
 | Beispiel 2 (Summe 467, Optimum 5) | Wie geliefert **7, 6, 6**, größte zuerst **7, 5, 5** (Next Fit, First Fit, Best Fit) |
 | Wie weit hilft Sortieren bei großen Teilen und 200 Paketen? | Container über L₂ im Mittel: Next Fit 35,32, First Fit 7,54, Best Fit 5,67, FFD 0,72, BFD 0,72 (200 Instanzen) |
-| Unterscheiden sich FFD und BFD? | In **1 von 3200** Instanzen (mit anderen Startzahlen können es einige mehr sein); die Mittelwerte sind in **15 von 16** Zellen gleich |
+| Unterscheiden sich FFD und BFD? | In **1 von 3200** Instanzen (mit anderen Zufalls-Seeds können es einige mehr sein); die Mittelwerte sind in **15 von 16** Zellen gleich |
 | Best Fit gegen First Fit, beide in Lieferreihenfolge | Im Mittel über die 200 Instanzen einer Zelle braucht Best Fit in **16 von 16** Zellen höchstens so viele Container wie First Fit und in **13** Zellen weniger (einzelne Instanzen können anders ausfallen) |
 | Wie viel spart Sortieren gegenüber First Fit in Lieferreihenfolge? | Im Mittel in **7 von 16** Zellen mindestens einen Container; in den anderen neun nicht (kleine Teile, mittlere Teile bis n = 100, große und breite Teile mit n = 20). In den 13 Zellen, in denen Best Fit besser ist als First Fit, ist der Gewinn durch Sortieren mindestens **3,6-mal** so groß wie der durch den Wechsel auf Best Fit (kleinster Wert bei großen Teilen mit n = 200) |
 | Trifft FFD die Volumenschranke L₁? (Anteil der Instanzen, n = 20 / 50 / 100 / 200) | kleine Teile: 99,0 / 100,0 / 97,0 / 96,0 %; mittlere Teile: 79,5 / 63,0 / 33,0 / 1,0 %; große Teile: 18,0 / 6,5 / 1,5 / 0,0 %; breite Teile: 34,0 / 17,5 / 15,5 / 9,0 %. Die Hypothese „FFD trifft L₁ fast immer“ gilt nur bei kleinen Teilen |
@@ -39,7 +39,7 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 
 - Alle Aussagen gelten für gleichverteilte Paketgrößen in vier Bereichen, vier Paketzahlen und **eine** Größe je Paket. Mit zwei Grenzen gleichzeitig (Volumen und Gewicht) ist die Frage „wonach sortiert man?“ offen und nicht Gegenstand dieser Demo.
 - Das Optimum rechnet die Demo nur bis zu zwölf Paketen. Im Messraster steht deshalb der Abstand zur Schranke L₂, nicht zum Optimum; wo L₂ unter dem Optimum liegt, ist der Abstand zu groß.
-- Die Gütegarantien (FFD höchstens 11/9·OPT + 4 nach Johnson u. a. 1974, 11/9·OPT + 6/9 nach Dósa 2007) stammen aus Suchtreffern und Sekundärquellen, die Originale wurden nicht gelesen; die zweite Schranke prüft ein Test an kleinen Instanzen gegen das exakte Optimum.
+- Gütegarantien für FFD aus der Literatur: höchstens 11/9·OPT + 4 (Johnson 1973, zitiert nach Martello und Toth, *Knapsack Problems*, 1990, [Kapitel 8](https://silvano333.github.io/kp/Chapter8.pdf)); die bestmögliche additive Konstante ist 6/9 (Dósa 2007, zitiert nach Dósa und Sgall, [*First Fit bin packing: A tight analysis*](https://doi.org/10.4230/LIPIcs.STACS.2013.538), STACS 2013). Die zweite Schranke prüft ein Test an kleinen Instanzen gegen das exakte Optimum.
 - Das Raster sagt nichts über Praxisdaten und nichts über Pakete, die einzeln nacheinander ohne Kenntnis der späteren eintreffen (Online-Packen, Konzepte-Reihe Online-Algorithmen).
 - Next Fit steht als Maßstab für „nur den letzten Container prüfen“ da, nicht als Vorschlag.
 
@@ -49,7 +49,7 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 
 **Grenzen.** Das Messraster deckt vier Größenbereiche und vier Paketzahlen ab, jeweils mit gleichverteilten Größen und 200 Instanzen je Zelle. Praxisdaten kommen nicht vor. Das exakte Optimum gibt es nur bis 12 Pakete.
 
-**Bekannte Probleme und Unsicherheiten.** Die Mittelwerte des Rasters gelten für diese festen Instanzen; mit anderen Startzahlen ändern sie sich etwas, und eine einzelne Zelle ist kein Gesetz. Next Fit steht als Maßstab für „nur den letzten Container prüfen“ da und ist kein Vorschlag. Die Gütegarantien im Mathematik-Expander stammen aus Suchtreffern und Sekundärquellen, die Originale wurden nicht gelesen. Die App wurde im Browser bedient (Presets, Würfel-Button und Ausklapper auf Desktopbreite; auf Telefonbreite wurde nur das Layout geprüft), nicht auf einem echten Touch-Gerät.
+**Bekannte Probleme und Unsicherheiten.** Die Mittelwerte des Rasters gelten für diese festen Instanzen; mit anderen Zufalls-Seeds ändern sie sich etwas, und eine einzelne Zelle ist kein Gesetz. Next Fit steht als Maßstab für „nur den letzten Container prüfen“ da und ist kein Vorschlag. Die App wurde im Browser bedient (Presets, Würfel-Button und Ausklapper auf Desktopbreite; auf Telefonbreite wurde nur das Layout geprüft), nicht auf einem echten Touch-Gerät.
 
 ## Verifikation
 
@@ -58,8 +58,8 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 - **Messraster:** jede der 16 Zellen wird frisch gerechnet und exakt mit `sei_precomputed.json` verglichen (`tests/test_claims.py`).
 - **Verdikte:** alle Zweige und Schwellen an von Hand gesetzten Werten (`tests/test_verdicts.py`), je Preset die erwartete Art.
 - **Presets und Layout:** vollständig, Werte innerhalb der Reglergrenzen, Standard-Preset gleich Standardeinstellung; Schnellstart oben in der Seitenleiste, fester Kopf, genau das passende Preset hervorgehoben (`tests/test_layout.py`).
-- **Oberfläche:** AppTest-Rauchtest (jeder Button, jede Auswahl in jedem Wert, Startzahl an den Grenzen) und Footer-Test.
-- **Tests gesamt:** 113, Laufzeit je nach Rechner rund zwei bis drei Minuten (ohne Parallelisierung).
+- **Oberfläche:** AppTest-Rauchtest (jeder Button, jede Auswahl in jedem Wert, Zufalls-Seed an den Grenzen) und Footer-Test.
+- **Tests gesamt:** 114, Laufzeit je nach Rechner rund zwei bis drei Minuten (ohne Parallelisierung).
 
 ## Dateistruktur
 

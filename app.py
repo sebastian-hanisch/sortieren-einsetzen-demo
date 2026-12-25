@@ -46,7 +46,7 @@ Weiter unten: der Abschnitt **🔬 Experiment**, **🚧 Wo die Annahmen enden**,
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Pakete sollen in möglichst wenige Container gleicher Größe. Zwei Entscheidungen legen die Packung fest: in welcher Reihenfolge man die Pakete nimmt und in welchen Container das nächste kommt. Dieses Programm vergleicht beides, an zwei kleinen Beispielen und an vielen erfundenen Zufallsmengen. In den Beispielen spart es mehr Container, die großen Pakete zuerst zu setzen, als zwischen den beiden besseren Regeln zu wechseln. Das gilt nicht überall: Bei kleinen Paketen bringt das Sortieren in den untersuchten Paketzahlen wenig, und es gibt Paketmengen, bei denen auch „größte zuerst“ das Optimum verfehlt. Alle Mengen sind erfunden; die Zufallsmengen werden mit festen Startzahlen erzeugt. Die Zahlen gelten nur für sie, nicht für Ihre Ladung.
+Pakete sollen in möglichst wenige Container gleicher Größe. Zwei Entscheidungen legen die Packung fest: in welcher Reihenfolge man die Pakete nimmt und in welchen Container das nächste kommt. Dieses Programm vergleicht beides, an zwei kleinen Beispielen und an vielen erfundenen Zufallsmengen. In den Beispielen spart es mehr Container, die großen Pakete zuerst zu setzen, als zwischen den beiden besseren Regeln zu wechseln. Das gilt nicht überall: Bei kleinen Paketen bringt das Sortieren in den untersuchten Paketzahlen wenig, und es gibt Paketmengen, bei denen auch „größte zuerst“ das Optimum verfehlt. Alle Mengen sind erfunden; die Zufallsmengen werden mit festen Zufalls-Seeds erzeugt. Die Zahlen gelten nur für sie, nicht für Ihre Ladung.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/packen-sortieren-erklaert.html)
         """
@@ -78,7 +78,7 @@ with st.sidebar:
                            help="Die Reihenfolge, in der die Pakete in die Container gesetzt werden.")
     regel = st.selectbox("Regel: in welchen Container?", list(C.REGELN), format_func=C.REGELN.get, key="regel_select",
                          help="Wohin das nächste Paket kommt.")
-    seed = st.number_input("Startzahl der zufälligen Reihenfolge", *bounds("seed_input"), key="seed_input", step=1,
+    seed = st.number_input("Zufalls-Seed", *bounds("seed_input"), key="seed_input", step=1,
                            help="Wirkt nur, wenn die Reihenfolge „zufällig“ gewählt ist.")
     st.button("🎲 Neue zufällige Reihenfolge würfeln", width="stretch", on_click=randomize_seed)
 
@@ -111,7 +111,7 @@ getattr(st, kind)(text)
 
 zeilen = ["| Reihenfolge \\ Regel | " + " | ".join(C.REGEL_KURZ[r] for r in sorted(C.REGELN)) + " |", "|---|" + "---|" * len(C.REGELN)]
 for o in sorted(C.ORDNUNGEN):
-    name = C.ORDNUNG_KURZ[o] + (f" (Startzahl {settings.seed})" if o == 2 else "")
+    name = C.ORDNUNG_KURZ[o] + (f" (Zufalls-Seed {settings.seed})" if o == 2 else "")
     zellen = []
     for r in sorted(C.REGELN):
         wert = str(a.raster[o][r])
@@ -185,27 +185,17 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** *Gegeben:* Pakete mit ganzzahligen Größen und Container einer festen Kapazität. *Gesucht:* eine Zuordnung der Pakete zu möglichst wenigen Containern, sodass die Größen in jedem Container höchstens die Kapazität ergeben.
-
-| Symbol | Bedeutung |
-|---|---|
-| $n$ | Zahl der Pakete |
-| $s_i$ | Größe von Paket $i$, $1 \le s_i \le C$ |
-| $C$ | Kapazität eines Containers |
-| $\mathrm{OPT}$ | kleinste mögliche Zahl von Containern |
-| $L_1$, $L_2$ | untere Schranken für $\mathrm{OPT}$ |
-
 **Reihenfolge und Regel.** Eine Reihenfolge $\pi$ der Pakete und eine Regel bestimmen die Packung: Paket $\pi(1)$ kommt in den ersten Container; jedes weitere Paket kommt nach *Next Fit* in den zuletzt geöffneten Container, nach *First Fit* in den Container mit der kleinsten Nummer und nach *Best Fit* in den Container mit dem kleinsten freien Platz danach, jeweils nur, wenn es dort noch passt; sonst öffnet es einen neuen. *FFD* (First Fit Decreasing) ist First Fit in der Reihenfolge fallender Größe, *BFD* ebenso mit Best Fit.
 
 **Volumenschranke.** $L_1 = \left\lceil \tfrac{1}{C} \sum_i s_i \right\rceil \le \mathrm{OPT}$.
 
-**Schranke $L_2$** (Martello und Toth). Für $\alpha \ge 0$ sei $J_1 = \{ s_i > C - \alpha \}$, $J_2 = \{ C - \alpha \ge s_i > C/2 \}$, $J_3 = \{ C/2 \ge s_i \ge \alpha \}$. Pakete aus $J_1 \cup J_2$ brauchen je einen eigenen Container, und die Pakete aus $J_3$ füllen zuerst den freien Platz der $J_2$-Container:
+**Schranke $L_2$** (Martello und Toth). Für ganzzahlige $\alpha$ mit $0 \le \alpha \le C/2$ sei $J_1 = \{ s_i > C - \alpha \}$, $J_2 = \{ C - \alpha \ge s_i > C/2 \}$, $J_3 = \{ C/2 \ge s_i \ge \alpha \}$. Pakete aus $J_1 \cup J_2$ brauchen je einen eigenen Container, und die Pakete aus $J_3$ füllen zuerst den freien Platz der $J_2$-Container:
 $$L(\alpha) = |J_1| + |J_2| + \max\!\left(0, \left\lceil \frac{\sum_{J_3} s_i - (|J_2|\,C - \sum_{J_2} s_i)}{C} \right\rceil\right), \qquad L_2 = \max_\alpha L(\alpha).$$
 Es genügt $\alpha \in \{0\} \cup \{ s_i : s_i \le C/2 \}$. Es gilt $L_1 \le L_2 \le \mathrm{OPT}$.
 
 **Exaktes Optimum** (bis 12 Pakete). Für eine Menge $M$ von Paketen sei $f(M) = (b, \ell)$ das lexikographisch kleinste Paar aus Containerzahl $b$ und Füllung $\ell$ des letzten Containers. Ein Paket $i \notin M$ kommt entweder in den letzten Container (wenn $\ell + s_i \le C$) oder in einen neuen; $\mathrm{OPT} = b$ von $f(\{1,\dots,n\})$.
 
-**Gütegarantie (Literatur, aus Suchtreffern, Originale nicht gelesen).** Johnson, Demers, Ullman, Garey und Graham (SIAM J. Comput. 3, 1974): $\mathrm{FFD} \le \tfrac{11}{9}\,\mathrm{OPT} + 4$. Dósa (2007): $\mathrm{FFD} \le \tfrac{11}{9}\,\mathrm{OPT} + \tfrac{6}{9}$, und die Konstante $\tfrac{6}{9}$ ist bestmöglich. Die Demo prüft die zweite Schranke an kleinen Instanzen gegen das exakte Optimum.
+**Gütegarantien für FFD aus der Literatur.** Johnson bewies 1973 $\mathrm{FFD} \le \tfrac{11}{9}\,\mathrm{OPT} + 4$ (zitiert nach Martello und Toth, *Knapsack Problems*, 1990, Kapitel 8). Die additive Konstante wurde später verbessert; bestmöglich ist $\tfrac{6}{9}$: $\mathrm{FFD} \le \tfrac{11}{9}\,\mathrm{OPT} + \tfrac{6}{9}$ (Dósa 2007, zitiert nach Dósa und Sgall, *First Fit bin packing: A tight analysis*, STACS 2013). Die Tests der Demo prüfen diese Schranke an kleinen Instanzen gegen das exakte Optimum.
         """
     )
 

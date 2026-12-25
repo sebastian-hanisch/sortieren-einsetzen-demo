@@ -137,3 +137,11 @@ def test_annahmen_text_der_app_steht_woertlich_in_der_readme():
 
 def test_zahlen_im_annahmen_text_sind_die_der_konstanten():
     assert f"{C.SEEDS_PER_CELL} Instanzen je Zelle" in C.ASSUMPTIONS_MARKDOWN and f"bis {C.OPT_LIMIT} Pakete" in C.ASSUMPTIONS_MARKDOWN
+
+
+def test_first_fit_gegen_best_fit_in_beispiel_1_gilt_beim_voreingestellten_seed():
+    sizes, cap = C.BEISPIELE[0], C.CAP
+    for ordnung in C.ORDNUNGEN:
+        assert A.anzahl(sizes, ordnung, 1, cap, C.DEFAULT_SEED) == A.anzahl(sizes, ordnung, 2, cap, C.DEFAULT_SEED)
+    assert A.anzahl(sizes, 2, 1, cap, 88) != A.anzahl(sizes, 2, 2, cap, 88)     # mit anderen Seeds einzelne Unterschiede in der Zufallszeile
+    assert "beim voreingestellten Zufalls-Seed 7" in README and C.DEFAULT_SEED == 7

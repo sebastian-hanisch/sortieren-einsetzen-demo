@@ -103,6 +103,6 @@ def sidebar_presets():
 
 
 def randomize_seed():
-    """Neue Startzahl und zugleich die zufällige Reihenfolge wählen: die Startzahl wirkt nur dort, ein Würfeln ohne sichtbare Wirkung gäbe es sonst."""
+    """Neuen Zufalls-Seed und zugleich die zufällige Reihenfolge wählen: der Seed wirkt nur dort, ein Würfeln ohne sichtbare Wirkung gäbe es sonst."""
     st.session_state["seed_input"] = random.randint(0, C.SEED_MAX)
     st.session_state["ordnung_select"] = 2

@@ -162,7 +162,7 @@ def test_schranken_und_verfahren_liegen_in_der_richtigen_ordnung():
 
 
 def test_ffd_haelt_die_guetegarantie_von_dosa():
-    """FFD <= 11/9 OPT + 6/9 mit exakter Bruchrechnung (Fachkanon: Dósa 2007; hier an kleinen Instanzen gegen das exakte Optimum geprüft)."""
+    """FFD <= 11/9 OPT + 6/9 mit exakter Bruchrechnung (Dósa 2007, zitiert nach Dósa und Sgall 2013; hier an kleinen Instanzen gegen das exakte Optimum geprüft)."""
     for cap, sizes in instanzen(60, 1, 12, seed0=5000):
         opt = A.optimum(sizes, cap)
         assert Fraction(A.ffd(sizes, cap)) <= Fraction(11, 9) * opt + Fraction(6, 9), (cap, sizes)

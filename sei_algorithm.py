@@ -11,7 +11,7 @@ import random
 
 
 def reihenfolge(sizes, ordnung: int, seed: int = 0) -> list[int]:
-    """Permutation der Paketnummern. 0: wie geliefert, 1: größte zuerst (Gleichstand: kleinere Nummer zuerst), 2: zufällig mit fester Startzahl."""
+    """Permutation der Paketnummern. 0: wie geliefert, 1: größte zuerst (Gleichstand: kleinere Nummer zuerst), 2: zufällig mit festem Zufalls-Seed."""
     idx = list(range(len(sizes)))
     if ordnung == 0:
         return idx

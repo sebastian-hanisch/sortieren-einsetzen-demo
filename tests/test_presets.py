@@ -37,7 +37,7 @@ def test_regler_bounds_decken_alle_auswahlwerte_ab():
 
 
 # Erwartete Containerzahl je Preset (Handrechnung der Beispiele, Phase 0): Beispiel 1 wie geliefert + First Fit = 7, größte zuerst + First Fit = 5,
-# Beispiel 2 wie geliefert + First Fit = 6. Die zufällige Reihenfolge hängt an der Startzahl; hier wird nur die Zulässigkeit und die Ordnung zum Optimum geprüft.
+# Beispiel 2 wie geliefert + First Fit = 6. Die zufällige Reihenfolge hängt am Zufalls-Seed; hier wird nur die Zulässigkeit und die Ordnung zum Optimum geprüft.
 ERWARTET = {
     "Beispiel 1, wie geliefert, erster passender": 7,
     "Beispiel 1, größte zuerst, erster passender": 5,

@@ -12,7 +12,7 @@ BEISPIELE = {
 }
 BEISPIEL_NAMEN = {0: "Beispiel 1 (zwölf Pakete)", 1: "Beispiel 2 (zwölf andere Pakete)"}
 
-ORDNUNGEN = {0: "wie geliefert", 1: "größte zuerst", 2: "zufällig (Startzahl)"}
+ORDNUNGEN = {0: "wie geliefert", 1: "größte zuerst", 2: "zufällig (Zufalls-Seed)"}
 REGELN = {0: "immer der letzte Container (Next Fit)", 1: "erster passender (First Fit)", 2: "passendster (Best Fit)"}
 REGEL_KURZ = {0: "Next Fit", 1: "First Fit", 2: "Best Fit"}
 ORDNUNG_KURZ = {0: "Lieferreihenfolge", 1: "größte zuerst", 2: "zufällige Reihenfolge"}   # Zeilennamen der Tabelle
@@ -56,7 +56,7 @@ PRESET_HELP = {
     "Beispiel 1, wie geliefert, erster passender": "Zwölf Pakete in der Reihenfolge, in der sie ankommen, jedes in den ersten Container, in den es passt.",
     "Beispiel 1, größte zuerst, erster passender": "Dieselben zwölf Pakete, aber die größten zuerst. Die Regel bleibt gleich; nur die Reihenfolge ändert sich.",
     "Beispiel 2, wie geliefert, erster passender": "Ein zweites Zahlenbeispiel mit zwölf Paketen, wieder in Lieferreihenfolge.",
-    "Beispiel 1, zufällige Reihenfolge": "Dieselben Pakete in einer zufälligen Reihenfolge; die Startzahl in der Seitenleiste bestimmt sie.",
+    "Beispiel 1, zufällige Reihenfolge": "Dieselben Pakete in einer zufälligen Reihenfolge; der Zufalls-Seed in der Seitenleiste bestimmt sie.",
 }
 
 # Text des Expanders „Annahmen, Grenzen und bekannte Probleme“; derselbe Wortlaut steht in der README (tests/test_claims.py vergleicht beide).
@@ -64,4 +64,4 @@ ASSUMPTIONS_MARKDOWN = f"""**Annahmen.** Ganzzahlige Paketgrößen; eine Sorte C
 
 **Grenzen.** Das Messraster deckt vier Größenbereiche und vier Paketzahlen ab, jeweils mit gleichverteilten Größen und {SEEDS_PER_CELL} Instanzen je Zelle. Praxisdaten kommen nicht vor. Das exakte Optimum gibt es nur bis {OPT_LIMIT} Pakete.
 
-**Bekannte Probleme und Unsicherheiten.** Die Mittelwerte des Rasters gelten für diese festen Instanzen; mit anderen Startzahlen ändern sie sich etwas, und eine einzelne Zelle ist kein Gesetz. Next Fit steht als Maßstab für „nur den letzten Container prüfen“ da und ist kein Vorschlag. Die Gütegarantien im Mathematik-Expander stammen aus Suchtreffern und Sekundärquellen, die Originale wurden nicht gelesen. Die App wurde im Browser bedient (Presets, Würfel-Button und Ausklapper auf Desktopbreite; auf Telefonbreite wurde nur das Layout geprüft), nicht auf einem echten Touch-Gerät."""
+**Bekannte Probleme und Unsicherheiten.** Die Mittelwerte des Rasters gelten für diese festen Instanzen; mit anderen Zufalls-Seeds ändern sie sich etwas, und eine einzelne Zelle ist kein Gesetz. Next Fit steht als Maßstab für „nur den letzten Container prüfen“ da und ist kein Vorschlag. Die App wurde im Browser bedient (Presets, Würfel-Button und Ausklapper auf Desktopbreite; auf Telefonbreite wurde nur das Layout geprüft), nicht auf einem echten Touch-Gerät."""
