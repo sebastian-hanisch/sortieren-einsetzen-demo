@@ -68,3 +68,11 @@ def test_standardansicht_zeigt_das_erwartete_verdikt():
 def test_expander_stehen_unter_ihren_namen():
     labels = [e.label for e in _fresh_app().expander]
     assert "📐 Mathematische Formulierung" in labels and "⚠️ Annahmen, Grenzen und bekannte Probleme" in labels
+
+
+def test_lesehilfe_steht_nur_einmal():
+    """Die Lesehilfe (Einleitungssatz und Symboltabelle) kommt aus dem erzeugten Block; im Formelteil steht sie nicht noch einmal."""
+    at = _fresh_app()
+    formeln = next(e for e in at.expander if e.label == "📐 Mathematische Formulierung")
+    assert sum(m.value.count("**Lesehilfe.**") for m in at.markdown) == 1
+    assert sum(m.value.count("| Symbol | Bedeutung |") for m in formeln.markdown) == 1
