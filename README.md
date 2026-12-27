@@ -1,7 +1,6 @@
 # Packen: erst sortieren, dann einsetzen – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-sortieren-einsetzen-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-sortieren-einsetzen-demo.streamlit.app/)**
 
 Erstes Stück der Konzepte-Reihe **„Packen: Reihenfolge und Platzierungsregel“** für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (ein Verfahren mit wachsendem Beispiel: eine Packung entsteht aus einer Reihenfolge der Pakete und einer Regel, wohin das nächste kommt). Die Demo startet bei einer Größe pro Paket (eindimensional) und fragt, was die Containerzahl stärker verändert: die Regel oder die Reihenfolge. Die dreidimensionale Fall-Demo [pack_demo](https://sebastianhanisch-pack-demo.streamlit.app/) packt Kisten mit Geometrie; diese Demo erklärt den einfachsten Fall davor.
 
